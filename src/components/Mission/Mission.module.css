@@ -1,0 +1,101 @@
+/* Mission.module.css */
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+  .layout { grid-template-columns: 1fr 1fr; gap: 4rem; }
+}
+
+/* Left col */
+.left {}
+
+.heading { margin-bottom: 0; }
+
+/* Right col — main card */
+.card {
+  background: var(--color-white);
+  border: var(--border);
+  box-shadow: var(--shadow-md);
+  padding: 2rem;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.body {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+}
+
+.highlight {
+  margin-top: 1.75rem;
+  background: var(--color-secondary);
+  border: var(--border);
+  border-left: 8px solid var(--color-black);
+  padding: 1rem 1.25rem;
+  font-size: 1.1rem;
+  font-weight: 900;
+  line-height: 1.4;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  box-shadow: var(--shadow-sm);
+}
+
+.highlightStar {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+/* Stats row */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .stats { grid-template-columns: repeat(4, 1fr); }
+}
+
+.statCard {
+  border: var(--border);
+  padding: 1.5rem 1.25rem;
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.statCard:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-md);
+}
+
+.statCard--accent  { background: var(--color-accent); }
+.statCard--secondary { background: var(--color-secondary); }
+.statCard--muted   { background: var(--color-muted); }
+
+.statNumber {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.5rem;
+}
+
+.statLabel {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}

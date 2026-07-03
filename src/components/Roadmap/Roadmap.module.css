@@ -1,0 +1,129 @@
+/* Roadmap.module.css */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px)  { .grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+
+/* Phase card */
+.card {
+  background: var(--color-white);
+  border: var(--border);
+  box-shadow: var(--shadow-md);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Big phase number watermark */
+.card::after {
+  content: attr(data-phase);
+  position: absolute;
+  bottom: -1rem;
+  right: -0.5rem;
+  font-size: 6rem;
+  font-weight: 900;
+  color: rgba(0,0,0,0.05);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.05em;
+}
+
+.card--1 { border-top: 6px solid var(--color-black); }
+.card--2 { border-top: 6px solid var(--color-secondary); }
+.card--3 { border-top: 6px solid var(--color-accent); }
+.card--4 { border-top: 6px solid var(--color-muted); }
+
+/* Phase badge */
+.phaseBadge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.55rem;
+  border: var(--border-2);
+  background: var(--color-black);
+  color: var(--color-white);
+  width: fit-content;
+}
+
+.phaseBadge--yellow { background: var(--color-secondary); color: var(--color-black); border-color: var(--color-black); }
+.phaseBadge--accent { background: var(--color-accent);    color: var(--color-black); border-color: var(--color-black); }
+.phaseBadge--violet { background: var(--color-muted);     color: var(--color-black); border-color: var(--color-black); }
+
+/* Icon */
+.phaseIcon {
+  font-size: 2.2rem;
+  line-height: 1;
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.card:hover .phaseIcon {
+  transform: scale(1.35) rotate(-8deg);
+}
+
+/* Title */
+.phaseTitle {
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+/* Body */
+.phaseBody {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.6;
+  flex: 1;
+}
+
+/* Status pill */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: var(--border-2);
+  padding: 0.25rem 0.65rem;
+  background: #f0f0f0;
+  width: fit-content;
+  margin-top: auto;
+}
+
+.status--active {
+  background: var(--color-secondary);
+  border-color: var(--color-black);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 217, 61, 0.7); }
+  50%       { box-shadow: 0 0 0 6px rgba(255, 217, 61, 0); }
+}
+
+.status--active::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-black);
+  display: block;
+}

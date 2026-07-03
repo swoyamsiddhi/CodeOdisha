@@ -1,0 +1,135 @@
+/* HowItWorks.module.css */
+
+.tiers {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .tiers { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Connecting arrows between tiers on desktop */
+@media (min-width: 768px) {
+  .tiers::before,
+  .tiers::after {
+    display: none; /* use arrow dividers in JSX instead */
+  }
+}
+
+/* Tier card */
+.card {
+  background: var(--color-white);
+  border: var(--border);
+  box-shadow: var(--shadow-md);
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Tier badge */
+.badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border: var(--border-2);
+  background: var(--color-black);
+  color: var(--color-white);
+  width: fit-content;
+}
+
+.badge--accent  { background: var(--color-accent); color: var(--color-black); border-color: var(--color-black); }
+.badge--violet  { background: var(--color-muted);  color: var(--color-black); border-color: var(--color-black); }
+
+/* Tier icon */
+.icon {
+  font-size: 2.5rem;
+  line-height: 1;
+  filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.2));
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.card:hover .icon {
+  transform: scale(1.4) rotate(10deg);
+}
+
+/* Tier number (big background) */
+.bigNum {
+  position: absolute;
+  top: -0.75rem;
+  right: 1rem;
+  font-size: 5rem;
+  font-weight: 900;
+  color: rgba(0,0,0,0.05);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Title */
+.title {
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* Body */
+.body {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.6;
+  flex: 1;
+}
+
+/* List */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.listItem {
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.listItem::before {
+  content: '→';
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  color: var(--color-accent);
+}
+
+/* Arrow connector between cards (mobile) */
+.arrowDown {
+  display: flex;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 900;
+  padding-block: 0.25rem;
+}
+
+@media (min-width: 768px) { .arrowDown { display: none; } }
+
+/* Card 1 top strip */
+.card--1 { border-top: 8px solid var(--color-black); }
+.card--2 { border-top: 8px solid var(--color-accent); }
+.card--3 { border-top: 8px solid var(--color-muted); }

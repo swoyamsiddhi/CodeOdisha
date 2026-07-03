@@ -1,0 +1,136 @@
+/* Footer.module.css */
+
+.footer {
+  background: var(--color-black);
+  border-top: var(--border);
+  color: var(--color-white);
+}
+
+.inner {
+  padding-block: 3.5rem 2rem;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+@media (min-width: 640px) {
+  .top { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 768px) {
+  .top { grid-template-columns: 2fr 1fr 1fr; }
+}
+
+/* Brand */
+.logo {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.logoAccent { color: var(--color-accent); }
+
+.tagline {
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.65);
+}
+
+/* Nav col */
+.colTitle {
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 1rem;
+}
+
+.colLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.colLink {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.8);
+  transition: color 100ms linear;
+}
+.colLink:hover { color: var(--color-secondary); }
+
+/* Social */
+.socialLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.socialBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-black);
+  background: var(--color-white);
+  border: var(--border-2);
+  border-color: var(--color-white);
+  padding: 0.45rem 0.85rem;
+  transition: background 100ms linear, color 100ms linear, box-shadow 100ms linear;
+  box-shadow: var(--shadow-sm);
+  width: fit-content;
+}
+.socialBtn:hover {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+  box-shadow: var(--shadow-md);
+}
+.socialBtn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* Bottom bar */
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 2px solid rgba(255,255,255,0.12);
+  padding-top: 1.5rem;
+}
+
+.copy {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.45);
+}
+
+.backToTop {
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  border: var(--border-2);
+  border-color: rgba(255,255,255,0.3);
+  padding: 0.4rem 0.85rem;
+  transition: border-color 100ms linear, background 100ms linear;
+}
+.backToTop:hover {
+  border-color: var(--color-white);
+  background: rgba(255,255,255,0.08);
+}

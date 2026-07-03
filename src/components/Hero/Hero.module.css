@@ -1,0 +1,295 @@
+/* Hero.module.css */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-block: 6rem 4rem;
+}
+
+/* Grid background — like the reference image */
+.gridBg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--bg-cream);
+  background-image:
+    linear-gradient(to right, rgba(0,0,0,0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-px);
+}
+
+/* Eyebrow badge */
+.eyebrow {
+  margin-bottom: 1.75rem;
+}
+
+.eyebrowBadge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: var(--color-secondary);
+  border: var(--border);
+  padding: 0.3rem 0.9rem;
+  box-shadow: var(--shadow-sm);
+  transform: rotate(-1deg);
+  display: inline-block;
+}
+
+/* Main headline */
+.headline {
+  font-size: clamp(4.5rem, 14vw, 11rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.line {
+  display: block;
+}
+
+.lineOutlined {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 4px var(--color-black);
+}
+
+.lineAccent {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  flex-wrap: wrap;
+}
+
+.accentWord {
+  color: var(--color-accent);
+}
+
+/* The inline sticker between headline words */
+.inlineSticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-muted);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: 0.15em 0.4em;
+  font-size: 0.35em;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: var(--color-black);
+  transform: rotate(2deg);
+  vertical-align: middle;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+/* Sub & tagline */
+.sub {
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  max-width: 52ch;
+}
+
+.tagline {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  font-weight: 500;
+  margin-bottom: 2.5rem;
+  max-width: 48ch;
+  border-left: 4px solid var(--color-black);
+  padding-left: 0.85rem;
+}
+
+/* CTAs */
+.ctas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+/* College tags */
+.colleges {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.collegeTag {
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: var(--border-2);
+  padding: 0.2rem 0.6rem;
+  background: var(--color-white);
+}
+
+.collegeSep {
+  font-size: 0.6rem;
+  color: var(--color-accent);
+  font-weight: 900;
+}
+
+/* ═════════════════════════════════════════
+   FLOATING STICKER ELEMENTS
+═════════════════════════════════════════ */
+.floater {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Individual floater positions */
+.f1  { top: 12%;  right: 6%;   animation: float 5s ease-in-out infinite; --rotate: 8deg; }
+.f2  { top: 22%;  right: 18%;  animation: float-reverse 6s ease-in-out infinite; --rotate: -5deg; }
+.f3  { top: 55%;  right: 5%;   animation: float 7s ease-in-out infinite 1s; --rotate: 12deg; }
+.f4  { bottom: 18%; right: 22%; animation: float-reverse 5.5s ease-in-out infinite 0.5s; --rotate: -8deg; }
+.f5  { top: 8%;   left: 42%;   animation: float 4s ease-in-out infinite 0.3s; --rotate: -3deg; }
+.f6  { bottom: 25%; left: 38%; animation: float-reverse 6.5s ease-in-out infinite; --rotate: 6deg; }
+.f7  { top: 40%;  right: 8%;   animation: float 5s ease-in-out infinite 1.2s; }
+.f8  { bottom: 10%; left: 45%; animation: float 4.5s ease-in-out infinite 0.8s; }
+
+/* Sticker card (like person cards in reference) */
+.stickerCard {
+  border: var(--border);
+  box-shadow: var(--shadow-md);
+  padding: 0.75rem 1rem;
+  min-width: 110px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.stickerCard--red    { background: var(--color-accent);    }
+.stickerCard--yellow { background: var(--color-secondary); }
+.stickerCard--violet { background: var(--color-muted);     }
+.stickerCard--white  { background: var(--color-white);     }
+
+/* CSS Modules composes helper aliases */
+.stickerCardRed    { background: var(--color-accent);    border: var(--border); }
+.stickerCardYellow { background: var(--color-secondary); border: var(--border); }
+.stickerCardViolet { background: var(--color-muted);     border: var(--border); }
+
+.stickerLabel {
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+.stickerSub {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-top: 0.2rem;
+}
+
+/* Burst / star shape */
+.burst {
+  width: 70px;
+  height: 70px;
+  background: var(--color-black);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  font-size: 0.55rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: spin-slow 12s linear infinite;
+}
+
+/* Geo shapes */
+.geoCircle {
+  width: 60px;
+  height: 60px;
+  background: var(--color-accent);
+  border: var(--border);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.geoSquare {
+  width: 50px;
+  height: 50px;
+  background: var(--color-secondary);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.pill {
+  background: var(--color-secondary);
+  border: var(--border);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+}
+
+.arrowShape {
+  font-size: 2rem;
+  font-weight: 900;
+  background: var(--color-white);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Interactive element hovers (non-Framer fallbacks) ──── */
+
+/* College tags in hero */
+.collegeTag {
+  transition: background 120ms linear, transform 120ms linear, box-shadow 120ms linear;
+  cursor: default;
+}
+.collegeTag:hover {
+  background: var(--color-secondary);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Eyebrow badge pulse on hover */
+.eyebrowBadge:hover {
+  transform: rotate(-2deg) scale(1.05);
+  box-shadow: var(--shadow-md);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .f6, .f8 { display: none; }
+}

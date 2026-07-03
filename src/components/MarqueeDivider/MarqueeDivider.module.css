@@ -1,0 +1,30 @@
+/* MarqueeDivider.module.css */
+.strip {
+  background: var(--color-black);
+  border-top: var(--border);
+  border-bottom: var(--border);
+  overflow: hidden;
+  padding-block: 0.85rem;
+}
+
+.track {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.item {
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  padding-inline: 2rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.item:nth-child(even) { color: var(--color-secondary); }
+.item:nth-child(3n)   { color: var(--color-accent); }
+.item:nth-child(5n)   { color: var(--color-muted); }
