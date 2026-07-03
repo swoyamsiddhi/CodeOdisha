@@ -290,6 +290,19 @@
 
 
 
-@media (min-width: 640px) and (max-width: 1023px) {
+@media (max-width: 767px) {
+  .f2, .f4, .f6, .f7, .f8 { display: none; }
+  .f1 { top: 5%; right: -2%; transform: scale(0.65) !important; }
+  .f3 { bottom: 18%; right: -2%; transform: scale(0.65) !important; }
+  .f5 { top: 8%; left: -2%; transform: scale(0.65) !important; }
+  
+  .ctas { flex-direction: column; width: 100%; }
+  .btn { width: 100%; justify-content: center; }
+  
+  .colleges { justify-content: center; margin-top: 2rem; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
   .f6, .f8 { display: none; }
+  .f1, .f3, .f5 { transform: scale(0.8) !important; }
 }

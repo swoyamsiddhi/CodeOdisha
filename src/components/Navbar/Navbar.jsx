@@ -75,23 +75,21 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile Menu */}
-      {open && (
-        <div className={s.mobileMenu} id="mobile-menu">
-          <ul className={s.mobileLinks} role="list">
-            {NAV_LINKS.map(({ label, href }) => (
-              <li key={href}>
-                <a
-                  href={href}
-                  className={s.mobileLink}
-                  onClick={() => setOpen(false)}
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <div className={`${s.mobileMenu} ${open ? s.mobileMenuOpen : ''}`} id="mobile-menu">
+        <ul className={s.mobileLinks} role="list">
+          {NAV_LINKS.map(({ label, href }) => (
+            <li key={href}>
+              <a
+                href={href}
+                className={s.mobileLink}
+                onClick={() => setOpen(false)}
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </header>
   );
 }
